@@ -1,0 +1,145 @@
+@import "tailwindcss";
+/* src/index.css */
+
+:root {
+  --primary-dark: #0d0d0d;
+  --secondary-dark: #1a1a1a;
+  --accent-amber: #f59e0b;
+  --accent-sage: #10b981;
+  --text-primary: #ffffff;
+  --text-secondary: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--primary-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* Utility Classes */
+.gradient-text {
+  background: linear-gradient(to right, var(--accent-amber), var(--accent-sage));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-nav {
+  background-color: rgba(13, 13, 13, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.music-card {
+  background-color: var(--secondary-dark);
+  border: 1px solid rgba(245, 158, 11, 0.1);
+  border-radius: 0.75rem;
+  transition: all 300ms ease;
+}
+
+.music-card:hover {
+  border-color: var(--accent-amber);
+  box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.2);
+  transform: translateY(-4px);
+}
+
+.player-container {
+  background-color: var(--secondary-dark);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 1rem;
+  backdrop-filter: blur(4px);
+}
+
+.control-btn {
+  background-color: var(--secondary-dark);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 50%;
+  transition: all 300ms ease;
+}
+
+.control-btn:hover,
+.control-btn.active {
+  background-color: var(--accent-amber);
+  color: var(--primary-dark);
+  transform: scale(1.1);
+  box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.5);
+}
+
+.progress-container {
+  background-color: rgba(255, 255, 255, 0.1);
+  height: 8px;
+  border-radius: 9999px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: linear-gradient(to right, var(--accent-amber), var(--accent-sage));
+  height: 100%;
+  border-radius: 9999px;
+  position: relative;
+  transition: width 100ms ease;
+}
+
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: -4px;
+  width: 16px;
+  height: 16px;
+  background-color: var(--accent-amber);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+}
+
+.track-item {
+  background-color: var(--secondary-dark);
+  border: 1px solid rgba(245, 158, 11, 0.1);
+  border-radius: 0.5rem;
+  transition: all 300ms ease;
+  cursor: pointer;
+}
+
+.track-item:hover {
+  border-color: var(--accent-amber);
+  background-color: rgba(245, 158, 11, 0.05);
+  transform: translateX(8px);
+}
+
+.track-item.playing {
+  border-color: var(--accent-amber);
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+.loading-spinner {
+  border: 2px solid rgba(245, 158, 11, 0.3);
+  border-top-color: var(--accent-amber);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
